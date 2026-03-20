@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أبطال الاستماع: أهمية الحليب</title>
+    <style>
+        /* Base CSS Variables - Female Theme */
+        :root {
+            --primary-color: #AD1457;       
+            --secondary-color: #f48fb1;     
+            --background-light: #fce4ec;    
+            --highlight-color: #ff5722;     
+            --accent-color: #f06292;        
+            --bright-cyan: #00bcd4;         
+            --vibrant-purple: #673AB7;      
+            --results-bg: #f8bbd0;          
+            --text-dark: #880e4f;           
+            --result-score-highlight: #CC0000;
+            --score-label-color: #880e4f;
+            --score-value-color: #D81B60;
+            --question-color: #0277bd;      
+        }
+
+        /* Global Styles */
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #fff0f5; 
+            color: #1a1a1a;
+            margin: 0;
+            padding: 24px 0;
+            font-size: 24px; 
+            text-align: right;
+            background-image: radial-gradient(#f8bbd0 1px, transparent 1px);
+            background-size: 20px 20px; 
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(173, 20, 87, 0.1);
+            background-color: white; 
+            min-height: 80vh; 
+            border: 1px solid #ffebee;
+        }
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 4px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.6em; 
+        }
+        h2 {
+            font-size: 1.3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        /* --- Landing Page Styles --- */
+        #landing-page {
+            text-align: center;
+            padding: 40px 30px;
+            border-radius: 30px;
+            background: linear-gradient(180deg, #ffffff 0%, #fce4ec 100%);
+            border: 2px solid #f8bbd0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #landing-page::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(244, 143, 177, 0.2);
+            border-radius: 50%;
+        }
+        #landing-page::after {
+            content: '';
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 100px;
+            height: 100px;
+            background-color: rgba(173, 20, 87, 0.1);
+            border-radius: 50%;
+        }
+
+        .landing-title {
+            font-size: 2.2em;
+            color: var(--bright-cyan); 
+            font-weight: 900;
+            margin: 10px 0 20px 0;
+            line-height: 1.4;
+            text-shadow: 1px 1px 0px #b2ebf2;
+        }
+        .staff-card {
+            background-color: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 20px;
+            margin: 30px auto 0 auto;
+            max-width: 650px;
+            width: 90%;
+            border: 1px solid var(--secondary-color);
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            z-index: 2;
+        }
+        .staff-item {
+            flex: 1;
+            min-width: 200px;
+        }
+        .staff-role {
+            font-size: 0.85em;
+            color: #880e4f;
+            margin-bottom: 5px;
+            background-color: #fce4ec;
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+        .staff-name {
+            font-size: 1.1em;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        /* Input Section */
+        .landing-form-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 20px;
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            box-shadow: 0 5px 15px rgba(173, 20, 87, 0.05);
+            border: 2px solid var(--secondary-color);
+            z-index: 2;
+        }
+        .welcome-msg {
+            color: var(--primary-color);
+            font-size: 1.6em; 
+            margin-bottom: 5px;
+            font-weight: 900;
+        }
+        .input-instruction {
+            font-size: 1.3em;
+            color: #880e4f;
+            margin-bottom: 25px;
+            font-weight: 700;
+            border-bottom: 2px dashed #f48fb1;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .landing-btn {
+            background: linear-gradient(45deg, #AD1457, #EC407A);
+            color: white;
+            padding: 15px 60px;
+            font-size: 1.3em;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(173, 20, 87, 0.3);
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+            margin-top: 20px;
+            width: 100%;
+            max-width: 320px; 
+        }
+        .landing-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(173, 20, 87, 0.4);
+        }
+
+        /* Audio Section - Updated for iframe */
+        .audio-player-container {
+            text-align: center;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #E0F7FA;
+            border: 2px dashed #00bcd4;
+            border-radius: 20px;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.1);
+        }
+        .audio-player-container h3 {
+            color: #00838f;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .drive-iframe {
+            width: 100%;
+            height: 120px;
+            border: none;
+            border-radius: 15px;
+            background-color: transparent;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: var(--score-label-color);
+            margin-bottom: 30px;
+            padding: 18px;
+            border: 2px solid var(--accent-color);
+            border-radius: 15px;
+            background-color: #fff0f5;
+        }
+        .score-board span {
+            color: var(--score-value-color);
+            margin-left: 5px;
+        }
+
+        /* Question Elements */
+        .question {
+            margin-bottom: 30px;
+            padding: 25px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            border-left: 6px solid var(--accent-color);
+            box-shadow: 0 5px 15px rgba(173, 20, 87, 0.05);
+            transition: transform 0.2s;
+        }
+        .question:hover {
+            transform: translateX(-5px);
+        }
+        .question p {
+            font-weight: 900; 
+            margin-top: 0;
+            font-size: 1.3em; 
+            color: var(--question-color); 
+            line-height: 1.5;
+        }
+        
+        .option-btn {
+            display: block;
+            width: 100%;
+            padding: 18px 25px; 
+            margin: 10px 0;
+            border: 2px solid var(--secondary-color);
+            border-radius: 12px;
+            background-color: #fff;
+            cursor: pointer;
+            text-align: right;
+            transition: all 0.3s ease;
+            font-size: 1em; 
+            font-weight: bold;
+            color: #4a148c;
+        }
+        .option-btn:hover {
+            background-color: var(--background-light);
+        }
+        .correct {
+            background-color: #66BB6A !important; 
+            color: white !important;
+            border-color: #43A047 !important;
+        }
+        .incorrect {
+            background-color: #EF5350 !important; 
+            color: white !important;
+            border-color: #E53935 !important;
+        }
+        .stage-btn, #start-quiz-btn {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 18px 50px; 
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1em; 
+            font-weight: bold;
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            box-shadow: 0 4px 10px rgba(173, 20, 87, 0.2);
+        }
+
+        /* Results Styles */
+        .results {
+            text-align: center;
+            margin-top: 30px;
+            padding: 40px;
+            background-color: var(--results-bg);
+            border-radius: 20px;
+            color: var(--vibrant-purple); 
+            font-size: 1.15em;
+            font-weight: bold;
+            border: 3px solid var(--primary-color); 
+        }
+        .results h2 {
+             color: var(--primary-color); 
+             text-shadow: 1px 1px 2px white;
+        }
+        
+        #final-message {
+            margin: 20px auto;
+            padding: 25px;
+            border: 3px dashed var(--bright-cyan); 
+            border-radius: 15px;
+            background-color: #E0F7FA; 
+            font-size: 1.3em;
+            color: #00838f; 
+            max-width: 85%;
+            box-shadow: 0 5px 15px rgba(0, 188, 212, 0.2);
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            display: flex; 
+            align-items: center;
+            justify-content: space-between; 
+            gap: 15px;
+            text-align: right;
+        }
+        .input-group label {
+            font-size: 1.1em; 
+            color: var(--bright-cyan); 
+            flex-basis: 30%; 
+            font-weight: 900;
+            text-shadow: 1px 1px 0px #e0f7fa;
+        }
+        .input-group input[type="text"] {
+            padding: 12px;
+            font-size: 1em; 
+            border: 2px solid var(--secondary-color);
+            background-color: #fff;
+            width: 65%; 
+            font-weight: bold;
+            border-radius: 10px;
+            color: var(--primary-color);
+        }
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body id="game-body" class="female-theme">
+
+<div class="container">
+    
+    <div id="landing-page" class="stage" style="display: block;">
+        <h1 class="landing-title">نص الاستماع: منجم الكالسيوم</h1>
+        
+        <div class="landing-form-container">
+            <h2 class="welcome-msg">أهلاً بكِ أيتها المتميزة!</h2>
+            <p class="input-instruction">الرجاء إدخال بياناتك للمتابعة:</p>
+            
+            <div class="input-group">
+                <label for="student-name">الاسم الثلاثي:</label>
+                <input type="text" id="student-name" placeholder="أدخلي اسمكِ الثلاثي هنا" required>
+            </div>
+            
+            <div class="input-group">
+                <label for="student-class">الصف والفصل:</label>
+                <input type="text" id="student-class" placeholder="مثال: الصف السادس ب" required>
+            </div>
+
+            <button class="landing-btn" onclick="checkInputsAndGoToIntro()">ابدئي التحدي ✨</button>
+        </div>
+
+        <div class="staff-card">
+            <div class="staff-item">
+                <div class="staff-role">معلمة المادة</div>
+                <div class="staff-name">د. ميمونه محمد مدخلي</div>
+            </div>
+            <div class="staff-item">
+                <div class="staff-role">قائدة المدرسة</div>
+                <div class="staff-name">أ. أماني عمرين عريشي</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="intro-page-content" class="stage" style="display: none;">
+        <div id="intro-audio-section">
+            </div>
+        <button class="stage-btn" id="start-quiz-main-btn" onclick="startQuiz()" style="width: 100%; margin-bottom: 20px;">استمعتُ للنص، أنا جاهزة للبدء!</button>
+    </div>
+    
+    <div class="score-board" id="score-board-main" style="display: none;">
+        <div style="color: var(--score-label-color);">النقاط الحالية: <span id="current-score" style="color: var(--score-value-color);">0</span> 🌟</div>
+        <div style="color: var(--score-label-color);">الدرجة النهائية: <span id="max-score-display" style="color: var(--score-value-color);">30</span> نقطة.</div>
+    </div>
+
+    <div class="quiz-section" style="display: none;">
+        <div id="stage-1" class="stage"></div>
+        <div id="stage-2" class="stage"></div>
+
+        <div id="results" class="results stage">
+            <h2>🎉 مبروك! نهاية التحدي 🎉</h2>
+            <p style="font-size: 1.5em; margin-bottom: 25px; color: var(--vibrant-purple);">لقد حصلتِ على مجموع نقاط قدره: <strong id="final-score" style="color:var(--result-score-highlight); font-size: 1.2em;">0</strong> نقطة من <span id="final-max-score" style="color:var(--primary-color);">30</span>.</p>
+            <div class="achievement-message" id="final-message"></div>
+            <p style="font-size: 1.2em; color: var(--bright-cyan); margin-top: 30px; font-weight: 900;">
+                <span id="type-display"></span>: <br> 
+                الاسم: <span id="display-name" class="student-data-highlight" style="color: var(--primary-color);"></span> <br> 
+                الصف/الفصل: <span id="display-class" class="student-data-highlight" style="color: var(--primary-color);"></span> 
+            </p>
+            <button class="stage-btn" id="print-btn" onclick="printCertificate()">طباعة شهادة التميز 🖨️</button>
+            <button class="stage-btn" onclick="location.reload()" style="background-color: var(--secondary-color);">العب مجدداً 🔄</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let score = 0;
+    const maxScore = 30; // 15 TF + 15 MC = 30
+    const pointValue = 1;
+
+    let studentName = "";
+    let studentClass = "";
+    const studentGender = "طالبة";
+
+    // --- بيانات الأسئلة الجديدة ---
+    const questions = {
+        // المرحلة الأولى: صح وخطأ (15 سؤال)
+        tf: [
+            { id: 'tf1', q: "الحليب هو الطعام الوحيد في الطبيعة الأكثر غنى بالعناصر الغذائية التي يحتاجها الجسم.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الحليب بالفعل هو الأكثر غنى بالعناصر الغذائية." },
+            { id: 'tf2', q: "نسب العناصر الغذائية في الحليب متطابقة تماماً ولا تتفاوت أبداً باختلاف المصدر الحيواني.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! بل تتفاوت بدرجة بسيطة باختلاف المصدر.", feedback_i: "إجابة خاطئة. الصحيح أنها تتفاوت بدرجة بسيطة." },
+            { id: 'tf3', q: "الحليب الطويل الأجل يمكن استخدامه لمدة شهر كامل بعد فتح العبوة ووضعها في الثلاجة.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! صلاحيته بعد الفتح لا تتعدى أسبوعاً واحداً في الثلاجة.", feedback_i: "إجابة خاطئة. الصحيح أنه يستخدم خلال فترة لا تتعدى أسبوعاً." },
+            { id: 'tf4', q: "يجب حفظ الحليب الطازج مبرداً منذ إنتاجه حتى انتهاء صلاحيته لأنه سريع الفساد.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الحليب الطازج يحتاج للتبريد المستمر." },
+            { id: 'tf5', q: "الحليب المكثف المحلى يُعد من أفضل بدائل الحليب المفيدة لاحتوائه على كريمة الحليب.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! هو غير مفيد ولا يعد من البدائل الصحية لكثرة السكر فيه.", feedback_i: "إجابة خاطئة. لا يُعد من أنواع الحليب المفيدة ولا من بدائله." },
+            { id: 'tf6', q: "الأجبان الصلبة البيضاء تُصنع من الحليب الطازج وتعتبر بديلاً له.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. هي بالفعل بديل جيد وتصنع من الحليب." },
+            { id: 'tf7', q: "الزبدة والبوظة واللبنة تعتبر من بدائل الدهون المصنعة من دهن الحليب، ولا تغني عن شرب الحليب.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. هي من بدائل الدهون ولا تغني عن الحليب." },
+            { id: 'tf8', q: "شرب الحليب يساعد في التقليل من خطر الإصابة بمرض السكري.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. أثبتت الدراسات أن له دور في التقليل من خطر الإصابة." },
+            { id: 'tf9', q: "يُفضل إعطاء الأطفال حديثي الولادة حليب البقر كخيار أول.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! حليب الأم أو الصناعي المخصص هو الأفضل لهم.", feedback_i: "إجابة خاطئة. يُفضل الاعتماد على حليب الأم أو الحليب المخصص للرضع." },
+            { id: 'tf10', q: "تزيد حاجة المرأة الحامل والمرضع لفيتامين (د) لمساعدة الطفل على امتصاص الكالسيوم وتكوين العظام.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. حاجتها تزيد بالفعل." },
+            { id: 'tf11', q: "يحتاج الطفل من عمر سنة إلى ثلاث سنوات إلى ثلاثة أكواب من الحليب يومياً.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! يحتاج إلى كوبين فقط.", feedback_i: "إجابة خاطئة. الصحيح أنه يحتاج إلى كوبين فقط." },
+            { id: 'tf12', q: "الفئة العمرية من 52 سنة فما فوق تحتاج إلى شرب ثلاثة أكواب من الحليب يومياً.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. هذه الفئة تحتاج لـ 3 أكواب يومياً." },
+            { id: 'tf13', q: "الشوكولاتة والشاي يحتويان على الكافيين الذي يقلل من امتصاص الكالسيوم.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. هما يحتويان على الكافيين الذي يؤثر سلباً على الامتصاص." },
+            { id: 'tf14', q: "إهمال تناول الفواكه كالحمضيات لا يؤثر على قدرة الجسم في الاستفادة من الكالسيوم الموجود في الحليب.", a: false, points: pointValue, answered: false, feedback_c: "إجابة صحيحة! بل يؤثر، ففيتامين (ج) ضروري للامتصاص.", feedback_i: "إجابة خاطئة. إهمالها يؤثر، لأن فيتامين (ج) فيها يساعد على امتصاص الكالسيوم." },
+            { id: 'tf15', q: "تُعد المحافظة على سلامة الجلد والشعر من الفوائد الصحية التي يقدمها الحليب لجسم الإنسان.", a: true, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الحليب مفيد جداً للجلد والشعر." }
+        ],
+        
+        // المرحلة الثانية: اختيار من متعدد (15 سؤال)
+        mc: [
+            { id: 'mc1', q: "ما هو العنصر الغذائي الأهم الذي يوفره الحليب للجسم؟", options: ["الحديد", "الكالسيوم", "الزنك", "المغنيسيوم"], a: 1, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: الكالسيوم." },
+            { id: 'mc2', q: "ما هو مصدر الحليب الأكثر شعبية بين الناس؟", options: ["الماعز", "الإبل", "البقر", "الغنم"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: البقر." },
+            { id: 'mc3', q: "كيف يتم تصنيع الحليب المجفف؟", options: ["بإضافة كميات كبيرة من السكر", "بنزع الماء منه مع المحافظة على معظم العناصر الغذائية", "بتخميره لفترات طويلة", "بخلطه مع الزيوت النباتية"], a: 1, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: بنزع الماء منه مع المحافظة على معظم العناصر الغذائية." },
+            { id: 'mc4', q: "ما هي مدة صلاحية الحليب الطويل الأجل قبل فتحه خارج الثلاجة؟", options: ["أسبوع واحد", "شهر واحد", "ثلاثة أشهر", "ستة أشهر"], a: 3, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: ستة أشهر." },
+            { id: 'mc5', q: "كم تبلغ مدة صلاحية الحليب الطازج؟", options: ["لا تتعدى الأسبوع", "شهر كامل", "ستة أشهر", "سنة كاملة"], a: 0, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: لا تتعدى الأسبوع." },
+            { id: 'mc6', q: "أي الأنواع الآتية يستخدم عادة في تحضير الحلويات لاحتوائه على كمية عالية من السكر؟", options: ["الحليب المجفف", "الحليب الطازج", "الحليب طويل الأجل", "الحليب المكثف المحلى"], a: 3, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: الحليب المكثف المحلى." },
+            { id: 'mc7', q: "أي من المنتجات التالية تُعد من بدائل الحليب المشتقة منه؟", options: ["الزبدة", "اللبنة", "اللبن والزبادي", "البوظة"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: اللبن والزبادي." },
+            { id: 'mc8', q: "أي من المشتقات التالية تُعد من (بدائل الدهون) ولا تغني عن الحليب؟", options: ["الزبادي", "الأجبان الصلبة البيضاء", "اللبن", "القشدة والأجبان الكريمية"], a: 3, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: القشدة والأجبان الكريمية." },
+            { id: 'mc9', q: "ماذا يحدث للسعرات الحرارية في منتجات الحليب إذا أضيفت لها منكهات مثل الشوكولاتة؟", options: ["تقل", "تزيد", "تنعدم", "تبقى كما هي"], a: 1, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: تزيد." },
+            { id: 'mc10', q: "أي الأمراض التالية يساعد الحليب في الوقاية منها حسب النص؟", options: ["فقدان الذاكرة", "ضعف البصر", "أمراض القلب وسرطان القولون", "الربو"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: أمراض القلب وسرطان القولون." },
+            { id: 'mc11', q: "لماذا يحتاج كبار السن لشرب المزيد من الحليب؟", options: ["لضعف قدرتهم على تصنيع فيتامين (د) في الجلد والكلى", "لأنهم يستهلكون طاقة أكبر في الحركة", "لتعويض نقص السوائل بشكل عام", "لأن الحليب بديل عن الوجبات الرئيسية لديهم"], a: 0, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: لضعف قدرتهم على تصنيع فيتامين (د)." },
+            { id: 'mc12', q: "ما الفيتامين الذي يحتاجه الطفل لامتصاص الكالسيوم وتكوين العظام؟", options: ["فيتامين (أ)", "فيتامين (ج)", "فيتامين (د)", "فيتامين (ب)"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: فيتامين (د)." },
+            { id: 'mc13', q: "كم كوباً من الحليب يحتاج الشخص الذي يتراوح عمره بين 4 إلى 18 سنة يومياً؟", options: ["كوب واحد", "كوبان", "ثلاثة أكواب", "أربعة أكواب"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: ثلاثة أكواب." },
+            { id: 'mc14', q: "أي المشروبات التالية تقلل من امتصاص الكالسيوم في الجسم؟", options: ["عصير البرتقال", "الماء", "المشروبات الغازية والقهوة", "عصير التفاح"], a: 2, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: المشروبات الغازية والقهوة." },
+            { id: 'mc15', q: "ما الفيتامين المتوفر في الحمضيات ويساعد على امتصاص الكالسيوم من الحليب؟", options: ["فيتامين (أ)", "فيتامين (ج)", "فيتامين (د)", "فيتامين (ك)"], a: 1, points: pointValue, answered: false, feedback_c: "إجابة صحيحة!", feedback_i: "إجابة خاطئة. الصحيح: فيتامين (ج)." }
+        ]
+    };
+    
+    // --- Helper Functions ---
+    function shuffle(array) {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex != 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [array[randomIndex], array[currentIndex]];
+        }
+        return array;
+    }
+
+    function updateScore() {
+        document.getElementById('current-score').innerText = score;
+    }
+
+    function getAchievementMessage(score, maxScore) {
+        const percentage = (score / maxScore) * 100;
+        let message = "";
+        
+        if (percentage >= 90) {
+            message = `مبارك لك يا بطلة الاستماع! درجتك ممتازة، تركيزك أثناء الاستماع للمعلومات كان رائعاً.`;
+        } else if (percentage >= 70) {
+            message = `أداء رائع يا بطلة! استيعابك للمعلومات الصوتية جيد جداً.`;
+        } else if (percentage >= 50) {
+            message = `أداء جيد يا بطلة. لديك أساس جيد، ولكنك بحاجة للاستماع بتركيز أكبر للوصول للإتقان.`;
+        } else {
+            message = `بداية موفقة يا بطلة. استمعي للملف الصوتي مرة أخرى وركزي على التفاصيل لتعرفي الإجابات الصحيحة.`;
+        }
+        return message;
+    }
+
+    // دالة إنشاء واجهة المشغل الصوتي - تم التعديل لتستخدم Iframe لمشغل جوجل درايف
+    function renderAudioPlayer() {
+        return `
+            <div class="audio-player-container">
+                <h3>🎧 استمعي للنص الصوتي 🎧</h3>
+                <p style="font-size: 0.8em; color: #006064; margin-bottom: 15px;">انقري على زر التشغيل (Play) للاستماع للدرس</p>
+                <iframe class="drive-iframe" src="https://drive.google.com/file/d/1TjTV1szeKsN2myqImHg78oNI4tQfir9g/preview" allow="autoplay"></iframe>
+            </div>
+        `;
+    }
+
+    function generateCertificateContent(score, maxScore, name, className) {
+        const title = 'شهادة تفوق';
+        const message = getAchievementMessage(score, maxScore).replace('يا بطلة الاستماع', 'يا ابنتي'); 
+        
+        return `
+            <div id="print-area" style="font-family: 'Tajawal', sans-serif; padding: 50px; border: 10px solid #AD1457; background-color: #fff0f5; margin: 20px; border-radius: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.2);">
+                <h1 class="certificate-title">${title}</h1>
+                <div class="certificate-text">
+                    <p style="font-size: 20pt; margin-bottom: 30px; color: #880e4f;">
+                        تُمنح هذه الشهادة للطالبة المبدعة:
+                    </p>
+                    <p>الاسم: <span class="certificate-highlight">${name}</span></p>
+                    <p>الصف/الفصل: <span class="certificate-highlight">${className}</span></p>
+                    <p style="margin-top: 30px; font-weight: 900; color: #4CAF50;">
+                        لقد حققت <span class="score-highlight-print">${score}</span> من <span style="font-size: 28pt; color: #CC0000; font-weight: 900;">${maxScore}</span> نقطة
+                        في مسابقة "الفهم المسموع: أهمية الحليب".
+                    </p>
+                    <p style="margin-top: 40px; color: #AD1457; font-style: italic; font-weight: 700; font-size: 18pt;">
+                        " ${message} "
+                    </p>
+                    <div style="margin-top: 50px; display: flex; justify-content: space-around; text-align: center; font-size: 16pt; color: #333;">
+                        <div>
+                            <p style="margin-bottom: 50px; color: #880e4f;">معلمة المادة</p>
+                            <strong>د. ميمونه محمد مدخلي</strong>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 50px; color: #880e4f;">قائدة المدرسة</p>
+                            <strong>أ. أماني عمرين عريشي</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function printCertificate() {
+        const certificateHtml = generateCertificateContent(score, maxScore, studentName, studentClass);
+        const printWindow = window.open('', '', 'height=800,width=800');
+        printWindow.document.write(`
+            <html>
+            <head>
+                <title>شهادة لغتي الجميلة</title>
+                <style>
+                    @import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap");
+                    @page { size: A4; margin: 0; }
+                    body { font-family: "Tajawal", sans-serif; direction: rtl; margin: 0; padding: 0; }
+                    #print-wrapper {
+                        width: 210mm;
+                        height: 297mm;
+                        padding: 10mm;
+                        box-sizing: border-box;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                    }
+                    .certificate-title { font-size: 30pt; color: #AD1457; border-bottom: 4px solid #f48fb1; padding-bottom: 15px; margin-bottom: 30px; text-align: center; font-weight: 900; }
+                    .certificate-text { font-size: 18pt; margin-bottom: 20pt; line-height: 2; text-align: center; font-weight: 700; }
+                    .certificate-highlight { font-size: 24pt; color: #880e4f; font-weight: 900; margin: 0 10px; display: inline-block; }
+                    .score-highlight-print { font-size: 28pt; color: #4CAF50; font-weight: 900; margin: 0 10px; }
+                </style>
+            </head>
+            <body>
+                ${certificateHtml}
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+        printWindow.onload = function() { printWindow.print(); };
+    }
+
+    // --- Rendering Logic ---
+    function renderTF() {
+        const container = document.getElementById('stage-1');
+        container.innerHTML = renderAudioPlayer();
+        container.innerHTML += `
+            <div class="score-board" style="display: flex;">
+                <div style="color: var(--score-label-color);">النقاط الحالية: <span id="current-score-stage1" style="color: var(--score-value-color);">${score}</span> 🌟</div>
+                <div style="color: var(--score-label-color);">الدرجة النهائية: <span style="color: var(--score-value-color);">30</span> نقطة.</div>
+            </div>
+            <h2>المرحلة الأولى: (15 سؤال صح وخطأ)</h2>
+            <div id="tf-questions"></div>
+            <button class="stage-btn" id="next-stage-1" onclick="checkAllAnswered(1, 15)">انتقلي للمرحلة التالية ➡️</button>
+        `;
+        const qContainer = document.getElementById('tf-questions');
+        shuffle(questions.tf).forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            qDiv.innerHTML = `<p>${index + 1}. ${q.q}</p>
+                <button class="option-btn" data-q="${q.id}" data-a="true" onclick="selectTF(this, '${q.id}', 1)">صح</button>
+                <button class="option-btn" data-q="${q.id}" data-a="false" onclick="selectTF(this, '${q.id}', 1)">خطأ</button>
+                <div id="feedback-${q.id}" class="feedback"></div>`;
+            qContainer.appendChild(qDiv);
+        });
+        document.getElementById('current-score').innerText = score;
+    }
+
+    function renderMC() {
+        const container = document.getElementById('stage-2');
+        container.innerHTML = renderAudioPlayer() + `
+            <div class="score-board" style="display: flex;">
+                <div style="color: var(--score-label-color);">النقاط الحالية: <span id="current-score-stage2" style="color: var(--score-value-color);">${score}</span> 🌟</div>
+                <div style="color: var(--score-label-color);">الدرجة النهائية: <span style="color: var(--score-value-color);">30</span> نقطة.</div>
+            </div>
+            <h2>المرحلة الثانية: (15 سؤال اختيار من متعدد)</h2>
+            <div id="mc-questions"></div>
+            <button class="stage-btn" id="next-stage-2" onclick="checkAllAnswered(2, 15)">عرض النتيجة النهائية 🏆</button>
+        `;
+        const qContainer = document.getElementById('mc-questions');
+        shuffle(questions.mc).forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question';
+            qDiv.id = `q-${q.id}`;
+            qDiv.innerHTML = `<p>${index + 1}. ${q.q}</p>`;
+            q.options.forEach((option, oIndex) => {
+                const isCorrect = oIndex === q.a;
+                qDiv.innerHTML += `<button class="option-btn" data-q="${q.id}" data-o="${oIndex}" data-correct="${isCorrect}" onclick="selectMC(this, '${q.id}', ${isCorrect}, 2)">${option}</button>`;
+            });
+            qDiv.innerHTML += `<div id="feedback-${q.id}" class="feedback"></div>`;
+            qContainer.appendChild(qDiv);
+        });
+        document.getElementById('current-score').innerText = score;
+    }
+
+    // --- Checking Logic ---
+    function checkAllAnswered(stageIndex, totalQuestions) {
+        let unansweredCount = 0;
+        let questionData = [];
+        if (stageIndex === 1) questionData = questions.tf;
+        else if (stageIndex === 2) questionData = questions.mc;
+        
+        questionData.forEach(q => {
+            if (!q.answered) unansweredCount++;
+        });
+        if (unansweredCount === 0) nextStage(stageIndex + 1);
+        else alert(`الرجاء الإجابة على جميع الأسئلة! متبقي ${unansweredCount} أسئلة.`);
+    }
+
+    function selectTF(button, qId, stageIndex) {
+        const qData = questions.tf.find(q => q.id === qId);
+        if (!qData || qData.answered) return;
+        const selectedAnswer = button.dataset.a === 'true';
+        const correct = qData.a;
+        const feedbackDiv = document.getElementById(`feedback-${qId}`);
+        const qDiv = button.closest('.question');
+        qDiv.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        if (selectedAnswer === correct) {
+            button.classList.add('correct');
+            score += qData.points;
+            feedbackDiv.style.backgroundColor = '#e8f5e9';
+            feedbackDiv.style.color = '#388E3C';
+            feedbackDiv.innerHTML = `✅ ${qData.feedback_c}`;
+        } else {
+            button.classList.add('incorrect');
+            qDiv.querySelector(`[data-a="${correct}"]`).classList.add('correct');
+            feedbackDiv.style.backgroundColor = '#ffebee';
+            feedbackDiv.style.color = '#D32F2F';
+            feedbackDiv.innerHTML = `❌ ${qData.feedback_i}`;
+        }
+        qData.answered = true;
+        updateScore();
+        if (stageIndex === 1) document.getElementById('current-score-stage1').innerText = score;
+    }
+
+    function selectMC(button, qId, stageIndex) {
+        const qData = questions.mc.find(q => q.id === qId);
+        if (!qData || qData.answered) return;
+        const isCorrect = button.dataset.correct === 'true';
+        const feedbackDiv = document.getElementById(`feedback-${qId}`);
+        const qDiv = button.closest('.question');
+        qDiv.querySelectorAll('.option-btn').forEach(btn => btn.disabled = true);
+        if (isCorrect) {
+            button.classList.add('correct');
+            score += qData.points;
+            feedbackDiv.style.backgroundColor = '#e8f5e9';
+            feedbackDiv.style.color = '#388E3C';
+            feedbackDiv.innerHTML = `✅ ${qData.feedback_c}`;
+        } else {
+            button.classList.add('incorrect');
+            qDiv.querySelector(`[data-correct="true"]`).classList.add('correct');
+            feedbackDiv.style.backgroundColor = '#ffebee';
+            feedbackDiv.style.color = '#D32F2F';
+            feedbackDiv.innerHTML = `❌ ${qData.feedback_i}`;
+        }
+        qData.answered = true;
+        updateScore();
+        if (stageIndex === 2) document.getElementById('current-score-stage2').innerText = score;
+    }
+
+    function checkInputsAndGoToIntro() {
+        studentName = document.getElementById('student-name').value.trim();
+        studentClass = document.getElementById('student-class').value.trim();
+        
+        if (studentName && studentClass) {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('intro-page-content').style.display = 'block';
+            document.getElementById('intro-audio-section').innerHTML = renderAudioPlayer();
+            document.getElementById('max-score-display').innerText = maxScore;
+            document.getElementById('final-max-score').innerText = maxScore;
+            document.getElementById('score-board-main').style.display = 'none'; 
+        } else {
+            alert('الرجاء تعبئة جميع الحقول قبل البدء.');
+        }
+    }
+
+    function startQuiz() {
+         document.getElementById('intro-page-content').style.display = 'none';
+         document.getElementById('score-board-main').style.display = 'flex';
+         document.querySelector('.quiz-section').style.display = 'block';
+         nextStage(1);
+    }
+
+    function nextStage(stageNumber) {
+        document.getElementById('intro-page-content').style.display = 'none';
+        document.getElementById('stage-1').style.display = 'none';
+        document.getElementById('stage-2').style.display = 'none';
+        document.getElementById('results').style.display = 'none';
+        
+        if (stageNumber === 1) {
+            document.getElementById('stage-1').style.display = 'block';
+            renderTF();
+        } else if (stageNumber === 2) {
+            document.getElementById('stage-2').style.display = 'block';
+            renderMC();
+        } else if (stageNumber === 3) {
+            document.getElementById('score-board-main').style.display = 'none'; 
+            document.getElementById('results').style.display = 'block';
+            document.getElementById('final-score').innerText = score;
+            const finalMessageHtml = getAchievementMessage(score, maxScore);
+            document.getElementById('final-message').innerHTML = finalMessageHtml;
+            document.getElementById('display-name').innerText = studentName;
+            document.getElementById('display-class').innerText = studentClass;
+            document.getElementById('type-display').innerText = 'الطالبة';
+        }
+    }
+</script>
+
+</body>
+</html>
